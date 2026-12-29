@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f9f5fb" />
+    <title>EOMLAND — SEARCH &amp; COMMENTS</title>
+    <link rel="stylesheet" href="styles.css?v=20261120-8" />
+    <script src="app.js?v=20261120-8" defer></script>
+  </head>
+  <body>
+    <div class="acai-effects" id="acai-effects" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <button class="brand" type="button" data-view="home" aria-label="EOMLAND, trang chủ">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>EOMLAND - ALL FOR SEONGHYEON</span>
+        </button>
+        <div class="topbar-actions">
+          <button class="settings-button" id="open-settings" type="button" aria-label="Cài đặt" title="Cài đặt">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z" />
+              <path d="m19.4 13.5 1.1.85-1.1 1.9-1.3-.45a7.6 7.6 0 0 1-1.55.9l-.2 1.35h-2.2l-.25-1.35a7.4 7.4 0 0 1-1.55-.9l-1.3.45-1.1-1.9 1.1-.85a6.8 6.8 0 0 1 0-1.8l-1.1-.85 1.1-1.9 1.3.45a7.6 7.6 0 0 1 1.55-.9l.25-1.35h2.2l.2 1.35a7.4 7.4 0 0 1 1.55.9l1.3-.45 1.1 1.9-1.1.85a6.8 6.8 0 0 1 0 1.8Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="korea-clock" aria-label="Đồng hồ Hàn Quốc">
+        <p class="korea-clock-label">KOREA STANDARD TIME</p>
+        <time class="korea-clock-time" id="seoul-clock" aria-label="Giờ hiện tại tại Seoul">--:--</time>
+        <p class="korea-clock-date" id="seoul-date"></p>
+        <p class="korea-clock-zone">SEOUL · KST (UTC+9)</p>
+      </section>
+
+      <main id="app-main" class="main-content" aria-live="polite"></main>
+
+      <footer class="site-footer">
+        <span>Dữ liệu và tiến độ được lưu trên thiết bị này.</span>
+      </footer>
+    </div>
+
+    <aside class="music-player" aria-label="Trình phát nhạc">
+      <iframe
+        id="music-frame"
+        class="music-frame"
+        title="Nhạc EOMLAND trên YouTube"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-expanded="false" aria-controls="music-playlist-panel">
+        <span class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label">Music on</span>
+      </button>
+      <div class="music-playlist-panel" id="music-playlist-panel" role="group" aria-label="Chọn danh sách nhạc">
+        <button class="music-playlist-option" type="button" data-playlist="chill" aria-pressed="false">
+          <strong>Chill</strong>
+        </button>
+        <button class="music-playlist-option" type="button" data-playlist="pho" aria-pressed="false">
+          <strong>Phố</strong>
+        </button>
+      </div>
+    </aside>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">EOMLAND</p>
+            <h2 id="settings-title">Cài đặt</h2>
+          </div>
+          <button class="close-button" type="submit" aria-label="Đóng">×</button>
+        </div>
+        <p class="settings-description">Xóa riêng lịch sử của từng mục. Thao tác này cần xác nhận và không thể hoàn tác.</p>
+        <div class="settings-actions">
+          <button class="setting-row" type="button" data-clear="naver">
+            <span><strong>NAVER SEARCH</strong><small>Xóa bộ đếm và tiến độ hôm nay</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button class="setting-row" type="button" data-clear="google">
+            <span><strong>X</strong><small>Xóa lịch sử nội dung đã copy</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
+          <button class="setting-row" type="button" data-clear="comments">
+            <span><strong>NAVER COMMENTS</strong><small>Xóa lịch sử copy trong cả 7 set</small></span>
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="daily-summary-dialog" id="daily-summary-dialog" aria-labelledby="daily-summary-title">
+      <img class="daily-summary-character" src="assets/daily-summary-sad.png" alt="" />
+      <button class="daily-summary-close" type="button" aria-label="Đóng tổng kết" data-close-daily-summary>×</button>
+      <div class="daily-summary-content">
+        <h2 id="daily-summary-title">TỔNG KẾT NGÀY <span class="daily-summary-date"></span></h2>
+        <div class="daily-summary-list">
+          <div class="daily-summary-row">
+            <span>NAVER SEARCH</span><strong><span data-summary="naver">0</span> lượt</strong>
+          </div>
+          <div class="daily-summary-row daily-summary-comments">
+            <span>NAVER COMMENTS</span>
+            <strong><span data-summary="comment-total">0</span> lượt</strong>
+            <div class="daily-summary-breakdown">
+              <span>Có hashtag <strong data-summary="comment-hashtag">0</strong></span>
+              <span>Không hashtag <strong data-summary="comment-plain">0</strong></span>
+            </div>
+          </div>
+          <div class="daily-summary-row">
+            <span>X</span><strong><span data-summary="google">0</span> lượt</strong>
+          </div>
+        </div>
+        <div class="daily-summary-total">
+          <span>TỔNG LƯỢT COPY</span><strong><span data-summary="total">0</span></strong>
+        </div>
+        <p class="daily-summary-message">Mỗi lần bạn cố gắng đều đáng quý. Hôm nay cũng cùng nhau tiến lên nhé!</p>
+        <button class="action-button daily-summary-continue" type="button" data-close-daily-summary>Tiếp tục</button>
+      </div>
+    </dialog>
+  </body>
+</html>
